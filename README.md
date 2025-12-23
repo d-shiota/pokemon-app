@@ -1,70 +1,127 @@
-# Getting Started with Create React App
+# Pokémon App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+PokeAPI を使用したポケモン図鑑アプリケーションです。React 19 を使用して構築されており、ポケモンの一覧表示、詳細情報の取得、ページネーション機能を備えています。
 
-## Available Scripts
+## 機能
 
-In the project directory, you can run:
+- 🔍 **ポケモン一覧表示**: PokeAPI から全ポケモンデータを取得して表示
+- 📄 **ページネーション**: 次へ・前へボタンで複数ページを閲覧可能
+- 🎨 **ポケモンカード**: 各ポケモンの画像、名前、タイプ、ステータスを表示
+- ⚡ **レスポンシブデザイン**: 様々なデバイスに対応
 
-### `npm start`
+## プロジェクト構成
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+src/
+├── App.js                 # メインアプリケーションコンポーネント
+├── App.css               # アプリケーションスタイル
+├── index.js              # アプリケーションエントリーポイント
+├── index.css             # グローバルスタイル
+├── components/
+│   ├── Card/
+│   │   ├── Card.js      # ポケモンカードコンポーネント
+│   │   └── Card.css     # カードスタイル
+│   └── Navbar/
+│       ├── Navbar.js    # ナビゲーションバーコンポーネント
+│       └── Navbar.css   # ナビゲーションバースタイル
+└── utils/
+    └── pokemon.js       # PokeAPI通信ユーティリティ
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 使用技術
 
-### `npm test`
+- **React** 19.2.3 - UI フレームワーク
+- **PokeAPI** - ポケモンデータソース
+- **React Scripts** 5.0.1 - ビルドツール
+- **Testing Library** - テストツール
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## インストール
 
-### `npm run build`
+```bash
+# 依存パッケージのインストール
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 実行方法
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 開発サーバーの起動
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+ブラウザが自動的に開き、[http://localhost:3000](http://localhost:3000) でアプリケーションが起動します。
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### ビルド
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+本番用にアプリケーションをビルドします。
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### テストの実行
 
-## Learn More
+```bash
+npm test
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 主な機能の詳細
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### PokeAPI 連携
 
-### Code Splitting
+`utils/pokemon.js` では以下の機能を実装：
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- `getAllPokemon()` - ポケモン一覧を取得
+- `getPokemon()` - 個別ポケモンの詳細情報を取得
 
-### Analyzing the Bundle Size
+### ポケモンカード表示
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+`Card` コンポーネントでポケモンの：
 
-### Making a Progressive Web App
+- 画像
+- 名前（大文字表記）
+- タイプ
+- HP、攻撃、防御などのステータス
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### ページネーション
 
-### Advanced Configuration
+`Navbar` コンポーネントで前後のページ移動が可能
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## ブラウザ対応
 
-### Deployment
+- Chrome（最新版）
+- Firefox（最新版）
+- Safari（最新版）
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 推奨VS Code拡張機能
 
-### `npm run build` fails to minify
+開発体験を向上させるため、以下の拡張機能をインストールしることをお勧めします：
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 必須
+
+- **[ES7+ React/Redux/React-Native snippets](https://marketplace.visualstudio.com/items?itemName=dsznajder.es7-react-js-snippets)** - Reactコードスニペット
+- **[Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)** - コードフォーマッター
+- **[ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)** - JavaScriptのリント
+
+### 推奨
+
+- **[Thunder Client](https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client)** / **[REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)** - API テスト用
+- **[Debugger for Chrome](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome)** - デバッグツール
+- **[GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)** - Git統合
+- **[Peacock](https://marketplace.visualstudio.com/items?itemName=johnpapa.peacock)** - ワークスペースのカラーコーディング
+
+### 便利機能
+
+- **[Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)** - JSXタグの自動リネーム
+- **[CSS Peek](https://marketplace.visualstudio.com/items?itemName=pranaygp.vscode-css-peek)** - CSS定義の確認
+- **[Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)** - インポートサイズ表示
+
+## ライセンス
+
+このプロジェクトは MIT ライセンスの下で公開されています。
+
+## 参照
+
+- [PokeAPI Documentation](https://pokeapi.co/)
+- [React Documentation](https://react.dev/)
